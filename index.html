@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Algorithm Visualiser</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <div class="eyebrow">OPERATING SYSTEMS · CPU SCHEDULING</div>
+        <h1>CPU Scheduling Algorithm Visualiser</h1>
+        <p>Choose an algorithm, edit the process details, and view the Gantt chart and performance metrics.</p>
+
+        <div class="tabs" id="algoTabs"></div>
+
+        <div class="layout">
+            <aside class="card">
+                <h3>Algorithm Settings</h3>
+
+                <div class="field">
+                    <label for="algorithm">ALGORITHM</label>
+                    <select id="algorithm" onchange="changeAlgorithm(this.value)"></select>
+                </div>
+
+                <div id="settings"></div>
+
+                <h3>Process Data</h3>
+                    <button class="btn add-process-btn"
+                    type="button"
+                    onclick="addProcess()">
+                        + Add Process
+                    </button>
+                <p class="muted" id="processHelp">
+                    Edit arrival and burst times. A smaller priority number means higher priority.
+                </p>
+
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Process</th>
+                                <th>Arrival</th>
+                                <th>Burst</th>
+                                <th id="priorityHead">Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inputs"></tbody>
+                    </table>
+                </div>
+
+                <div class="btnrow">
+                    <button class="btn primary" onclick="run()">▶ Run Simulation</button>
+                    <button class="btn" onclick="resetData()">↺ Reset Process Data</button>
+                </div>
+
+                <p class="foot">
+                    Context-switching overhead is not included.
+                    Priority is used only for Priority Scheduling.
+                </p>
+            </aside>
+
+            <div class="results-column">
+                <section class="card">
+                    <h3>Gantt Chart</h3>
+                    <p class="muted">Each block shows a process and its execution interval.</p>
+                    <div id="gantt" class="empty">
+                        Run a simulation to generate the Gantt chart.
+                    </div>
+                    <p id="elapsed" class="muted"></p>
+                </section>
+
+                <section class="card">
+                    <h3>Live Process Status</h3>
+                    <p class="muted">
+                        Watch the progress bars fill as processes receive CPU time.
+                    </p>
+
+                    <div class="process-board">
+                        <div class="scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>PID</th>
+                                        <th>AT</th>
+                                        <th>Status Bar</th>
+                                        <th>Remaining BT</th>
+                                        <th>WT</th>
+                                        <th>CT</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="liveStatus"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="btnrow three-buttons">
+                        <button class="btn primary" id="pauseBtn"
+                                onclick="togglePause()" disabled>
+                            ⏸ Pause
+                        </button>
+                        <button class="btn" onclick="run()">↻ Restart Animation</button>
+                        <button class="btn" onclick="skipAnimation()">⏭ Skip to Results</button>
+                    </div>
+
+                    <p id="liveClock" class="muted">Ready to simulate.</p>
+                </section>
+
+                <section class="card">
+                    <h3>Process Performance</h3>
+
+                    <div class="scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>Arrival</th>
+                                    <th>Burst</th>
+                                    <th id="priorityResultHead">Priority</th>
+                                    <th>Completion</th>
+                                    <th>Turnaround</th>
+                                    <th>Waiting</th>
+                                    <th>Response</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results">
+                                <tr>
+                                    <td colspan="8">Run a simulation to see results.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="stats" class="stats"></div>
+                </section>
+
+                <section class="card">
+                    <h3>How the Algorithm Works</h3>
+                    <p id="explain" class="muted"></p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
